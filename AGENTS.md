@@ -39,6 +39,8 @@ python3 -m http.server 8000      # then open http://localhost:8000/
 - Every link works, and the page reads well with the keyboard and a screen reader: one `h1`, headings in order, real link texts.
 - Watch the animation of the 3 steps once through in Chrome and in Safari: the code in the dark blocks is coloured and centred, and no
   text touches an edge. "Pause" stops it, and with reduced motion switched on it stands still at its last picture.
+- `style.css` changed? Raise the number in `style.css?v=…` in both pages. Browsers keep the old file for ten minutes, and the new page
+  would look broken with it.
 - `git diff` holds only what you meant to change, and nothing from rule 2.
 
 **For every bug you fix, add a line to this list that would have caught it.** There are no automatic tests here.
