@@ -7,6 +7,9 @@ h2 { font-size: 1.6rem; line-height: 1.25; }
 h3 { font-size: 1.15rem; margin: 2rem 0 .5rem; }
 ol, ul { padding-left: 1.4rem; margin: 0; }
 li { margin: .4rem 0; }
+.steps li { margin: 1rem 0; padding-left: .3rem; }
+.steps li::marker { color: var(--accent); font-weight: 700; }
+.steps strong { display: block; }
 a { color: var(--accent); }
 .status { padding: .8rem 1rem; border: 1px solid GrayText; border-radius: 6px; }
 footer { margin-top: 3rem; border-top: 1px solid GrayText; }
