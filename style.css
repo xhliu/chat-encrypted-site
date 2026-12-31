@@ -13,3 +13,64 @@ li { margin: .4rem 0; }
 a { color: var(--accent); }
 .status { padding: .8rem 1rem; border: 1px solid GrayText; border-radius: 6px; }
 footer { margin-top: 3rem; border-top: 1px solid GrayText; }
+
+/* The animation of the 3 steps: a drawing (SVG) in index.html, moved by CSS only. Without animation it shows its last picture. */
+.film { margin: 1rem auto; max-width: 27rem;
+  --card: light-dark(#fff, #1f232b); --line: light-dark(#d3d9e0, #444c58); --ink: light-dark(#15202b, #f1f3f5); --grey: light-dark(#5c6670, #a9b2bc);
+  --blue: light-dark(#1864ab, #7cc0fa); --purple: light-dark(#5f3dc4, #bba6fd); --green: light-dark(#23742f, #7ddb90); --teal: light-dark(#0b6e64, #5fd9cc); }
+.film svg { display: block; width: 100%; height: auto; font-family: system-ui, sans-serif; }
+.film text:not(.num, .hex) { fill: var(--ink); }
+.film .card { fill: var(--card); stroke: var(--line); }
+.film .client { fill: light-dark(#e3eef9, #15273a); } .film .serverside { fill: light-dark(#ece7f9, #251e3d); }
+.film .prompt { fill: light-dark(#fde2cd, #553620); } .film .reply { fill: light-dark(#cfeed5, #1e4a2b); }
+.film .key { fill: light-dark(#fff6dc, #3a2f10); stroke: #e0a000; stroke-width: 1.3; } .film .keyline { fill: none; stroke: #e0a000; stroke-width: 2.4; }
+.film .icon { fill: none; stroke: #fff; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.film .line { fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; } .film .bold { stroke-width: 2.4; }
+.film .strike { stroke: #e03131; stroke-width: 2.6; stroke-linecap: round; }
+.film .title { font-size: 17px; font-weight: 700; } .film .label { font-size: 11px; font-weight: 700; letter-spacing: .4px; }
+.film .side { font-size: 12.5px; font-weight: 700; letter-spacing: .5px; } .film .talk { font-size: 13px; font-weight: 600; text-anchor: middle; }
+.film .chip { font-size: 11.5px; font-weight: 700; } .film .name { font-size: 10.5px; font-weight: 700; } .film .small { font-size: 11px; } .film .mid { text-anchor: middle; }
+.film .num { font-size: 10px; font-weight: 700; text-anchor: middle; } .film .big { font-size: 11.5px; }
+.film .llm { font-size: 16px; font-weight: 700; text-anchor: middle; } .film text.llm, .film text.white { fill: #fff; }
+/* These four are drawn with <use>: a rule that starts with .film doesn't reach them there. */
+.hex { font: 12px ui-monospace, Menlo, Consolas, monospace; text-anchor: middle; } text.hex.teal { fill: #6ee7da; } text.hex.mint { fill: #8fe9a4; } .code { fill: #0d1b20; stroke: light-dark(#0d1b20, #3a5a63); }
+.film .blue { color: var(--blue); } .film .purple { color: var(--purple); } .film .green { color: var(--green); } .film .teal2 { color: var(--teal); }
+.film text.blue { fill: var(--blue); } .film text.purple { fill: var(--purple); } .film text.green { fill: var(--green); } .film text.teal2 { fill: var(--teal); }
+.film text.grey { fill: var(--grey); } .film text.gold { fill: light-dark(#7a5600, #ffd766); }
+.film :is(.in1, .in2, .in3, .until3, .encrypt, .decrypt, .toserver, .toclient, .lit) { opacity: 0; }
+.pause { display: none; font-size: .9rem; margin-top: .5rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .pause { display: block; text-align: center; }
+  .film :is(.in1, .in2, .in3, .until3, .from2, .from3, .result, .user, .server, .encrypt, .sent, .toserver, .cipher1, .lit, .eye, .cipher2, .returned, .toclient, .decrypt, .answer) {
+    animation: 18s ease-in-out infinite both; }
+  .film:has(:checked) * { animation-play-state: paused !important; }
+  .film .in1 { animation-name: in1; } .film .in2 { animation-name: in2; } .film .in3 { animation-name: in3; } .film .result { animation-name: result; }
+  .film .until3 { animation-name: until3; } .film .from2 { animation-name: from2; } .film .from3 { animation-name: from3; }
+  .film .user { animation-name: user; } .film .server { animation-name: server; } .film .encrypt { animation-name: encrypt; } .film .sent { animation-name: sent; }
+  .film .cipher1 { animation-name: cipher1; } .film .toserver { animation-name: toserver; } .film .eye { animation-name: eye; }
+  .film .lit { animation-name: lit; animation-delay: calc(var(--i) * .2s); }
+  .film .cipher2 { animation-name: cipher2; } .film .returned { animation-name: returned; } .film .toclient { animation-name: toclient; }
+  .film .decrypt { animation-name: decrypt; } .film .answer { animation-name: answer; }
+}
+/* 18 seconds: step 1 until 28%, step 2 until 60%, step 3 until 81%, then the result. */
+@keyframes in1 { 0% { opacity: 0; } 1.5%, 27% { opacity: 1; } 28.5%, 100% { opacity: 0; } }
+@keyframes in2 { 0%, 28.5% { opacity: 0; } 30%, 59% { opacity: 1; } 60.5%, 100% { opacity: 0; } }
+@keyframes in3 { 0%, 60.5% { opacity: 0; } 62%, 80% { opacity: 1; } 81.5%, 100% { opacity: 0; } }
+@keyframes result { 0%, 81.5% { opacity: 0; } 83%, 98.5% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes until3 { 0% { opacity: 0; } 1.5%, 59% { opacity: 1; } 60.5%, 100% { opacity: 0; } }
+@keyframes from2 { 0%, 28.5% { opacity: 0; } 30%, 98.5% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes from3 { 0%, 60.5% { opacity: 0; } 62%, 98.5% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes user { 0%, 30% { opacity: 1; } 32%, 59% { opacity: .45; } 61%, 100% { opacity: 1; } }
+@keyframes server { 0%, 27% { opacity: .45; } 30%, 98.5% { opacity: 1; } 100% { opacity: .45; } }
+@keyframes encrypt { 0%, 5% { opacity: 0; } 7%, 17% { opacity: 1; } 19%, 100% { opacity: 0; } }
+@keyframes cipher1 { 0%, 8% { opacity: 0; transform: translate(-124px, 66px); } 10%, 17% { opacity: 1; transform: translate(-124px, 66px); }
+  22%, 98.5% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes sent { 0%, 21% { opacity: 0; } 23%, 98.5% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes toserver { 0%, 29.9% { opacity: 0; transform: none; } 30% { opacity: 1; transform: none; } 34% { opacity: 1; transform: translate(124px, 34px); } 36%, 100% { opacity: 0; transform: translate(124px, 34px); } }
+@keyframes lit { 0%, 36% { opacity: 0; } 37%, 40% { opacity: 1; } 42%, 100% { opacity: 0; } }
+@keyframes eye { 0%, 37% { opacity: 0; } 39%, 98.5% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes cipher2 { 0%, 53% { opacity: 0; transform: translate(124px, -50px); } 54% { opacity: 1; transform: translate(124px, -50px); } 58%, 98.5% { opacity: 1; transform: none; } 100% { opacity: 0; transform: none; } }
+@keyframes returned { 0%, 56% { opacity: 0; } 58%, 98.5% { opacity: 1; } 100% { opacity: 0; } }
+@keyframes toclient { 0%, 61.9% { opacity: 0; transform: none; } 62% { opacity: 1; transform: none; } 66.5%, 78% { opacity: 1; transform: translate(-124px, -72px); } 80%, 100% { opacity: 0; transform: translate(-124px, -72px); } }
+@keyframes decrypt { 0%, 67% { opacity: 0; } 69%, 78% { opacity: 1; } 80%, 100% { opacity: 0; } }
+@keyframes answer { 0%, 70% { opacity: 0; } 73%, 98.5% { opacity: 1; } 100% { opacity: 0; } }
