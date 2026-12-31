@@ -23,7 +23,8 @@ repo and runs on its own server. Don't add any of it here.
 3. **The owner approves every change to the words before it goes online.** Repairs that change no words need no approval.
 4. **"Not open yet" stays until the owner says that the chat is open.**
 5. **Say only what is true today.** Every number and every promise about privacy or speed needs a measurement or a test in
-   the chat's repo. Keep the limits on the page: slow, a demo, not checked by anyone from outside.
+   the chat's repo. The list of limits ("What to expect") came off the page at the owner's request on 31 December 2026: don't put
+   it back without asking, and don't claim the opposite of it either (fast, ready for production, checked from outside).
 6. **Nothing from other servers, and no tracking:** no scripts, fonts, pictures or styles from elsewhere, no cookies, no
    analytics. The page is about privacy, so a visit must not tell a third party anything.
 7. **Keep it small and plain.** No framework, no package manager. The page must work without JavaScript.
