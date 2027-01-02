@@ -37,9 +37,14 @@ python3 -m http.server 8000      # then open http://localhost:8000/
 ```
 
 - Look at it at phone width (375 px) and on a wide window, in light and in dark mode: nothing is cut off or scrolls sideways.
+- At 320, 375, 1280 and 1440 px, check that the headline letters stay separate and the curved lines don't widen the page.
+- Resize between phone and desktop widths. Both ciphertext blocks should move below their labels together.
 - Every link works, and the page reads well with the keyboard and a screen reader: one `h1`, headings in order, real link texts.
+- Check that a screen reader gets the direction of each transfer without reading out the sample bytes.
 - Watch the animation of the 3 steps once through in Chrome and in Safari: the code in the dark blocks is coloured and centred, and no
   text touches an edge. "Pause" stops it, and with reduced motion switched on it stands still at its last picture.
+- Use Tab and Space to pause and resume the example. The key stays in the browser, only ciphertext travels, and the answer
+  appears all at once. Disable CSS animations and check that the whole answer is visible without any dots over it.
 - `style.css` changed? Raise the number in `style.css?v=…` in both pages. Browsers keep the old file for ten minutes, and the new page
   would look broken with it.
 - `git diff` holds only what you meant to change, and nothing from rule 2.
