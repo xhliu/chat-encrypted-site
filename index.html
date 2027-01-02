@@ -5,94 +5,88 @@
 <title>Chat Encrypted</title>
 <meta name="description" content="A chat that answers your questions without being able to read them. Research preview, not open yet.">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="style.css?v=3">
-<body class="home">
-<header>
-  <div class="brand">
-    <svg width="36" height="40" viewBox="0 0 36 40" aria-hidden="true">
-      <path d="M9 16v-4a9 9 0 0 1 18 0v4M9 15h18q6 0 6 6v7q0 6-6 6H12l-9 4V21q0-6 6-6Z" stroke-width="2.6"/>
-      <path d="M18 24v3" stroke-width="3"/>
-      <circle cx="18" cy="23" r="2.6" fill="currentColor" stroke="none"/>
-    </svg>
-    Chat Encrypted
-  </div>
-  <a href="mailto:contact@chatencrypted.ai">
-    <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true">
-      <rect x="2" y="4.5" width="20" height="15" rx="3"/><path d="m3 6 9 7 9-7"/>
-    </svg>
-    Contact
-  </a>
-</header>
-
+<link rel="stylesheet" href="style.css?v=4">
 <main>
-  <svg class="paths" viewBox="0 0 960 760" preserveAspectRatio="none" aria-hidden="true">
-    <defs>
-      <linearGradient id="fade">
-        <stop stop-color="#cd9fff" stop-opacity="0"/>
-        <stop offset=".5" stop-color="#cd9fff" stop-opacity=".34"/>
-        <stop offset="1" stop-color="#cd9fff" stop-opacity="0"/>
-      </linearGradient>
-    </defs>
-    <g stroke="url(#fade)" stroke-width="1">
-      <path d="M0 720C356 720 158 86 512 86S692 452 960 452"/>
-      <path d="M0 746C390 746 166 60 522 60S688 422 960 422"/>
-      <path d="M0 242C354 242 238 704 580 704S760 246 960 246"/>
-    </g>
-    <g fill="#e5ccff" stroke="#b477ff" stroke-opacity=".18" stroke-width="8">
-      <circle cx="522" cy="60" r="3"/>
-      <circle cx="580" cy="704" r="3"/>
-    </g>
-  </svg>
-  <div class="intro">
-    <p class="status">Research preview <span>Not open yet.</span></p>
-    <h1>AI that answers <em>without reading</em> your question.</h1>
-    <p>The <strong>secret key</strong> stays in your browser. The server can’t read your question or its answer.</p>
-  </div>
+<h1>Chat Encrypted</h1>
+<h2>A chat that answers your questions <span class="mark">without being able to read them</span></h2>
+<p class="status"><strong>Not open yet.</strong> This is a research preview. You will be able to sign up on this site.</p>
 
-  <section class="example" aria-labelledby="example-title">
-    <div class="bar">
-      <h2 id="example-title">Example exchange</h2>
-      <label class="pause">
-        <input type="checkbox" autocomplete="off">
-        <span>Pause</span><span>Resume</span>
-      </label>
-    </div>
-    <ol role="list">
-      <li>
-        <div class="step">Your browser <span>Encrypt</span></div>
-        <p>How many miles is a 5K?</p>
-        <div class="key">
-          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-            <path d="M14 13a5.5 5.5 0 1 0-3-3L2 19v3h4l1-3h3v-3Z"/>
-            <circle cx="17" cy="7" r="1"/>
-          </svg>
-          Secret key stays here
-        </div>
-        <div class="transfer" role="img" aria-label="Encrypted question sent to the server">
-          <span>Send to server</span>
-          <code aria-hidden="true">
-            <svg width="15" height="16" viewBox="0 0 18 20">
-              <g id="lock"><rect x="2" y="8" width="14" height="10" rx="2"/><path d="M5 8V6a4 4 0 0 1 8 0v2"/></g>
-            </svg>b0 95 4c 0d 7b f0</code>
-        </div>
-      </li>
-      <li class="server">
-        <div class="step">Server <span>Compute</span></div>
-        <p>Works only on ciphertext.</p>
-        <div class="transfer" role="img" aria-label="Encrypted answer returned to your browser">
-          <span>Return to browser</span>
-          <code aria-hidden="true">
-            <svg width="15" height="16" viewBox="0 0 18 20">
-              <use href="#lock"/>
-            </svg>3f a1 d8 62 c4 07</code>
-        </div>
-      </li>
-      <li>
-        <div class="step">Your browser <span>Decrypt</span></div>
-        <p class="answer"><span>About 3.1 miles.</span></p>
-      </li>
-    </ol>
-  </section>
+<h3>How it works in 3 steps</h3>
+<figure class="film">
+<svg viewBox="0 0 360 446" role="img" aria-label="Animation of the 3 steps: encrypt the prompt on the client side, run inference on ciphertext on the server side, decrypt the result on the client side.">
+  <defs>
+    <g id="c1"><rect x="134" y="114" width="92" height="68" rx="8" class="code"/><text class="hex teal" y="130"><tspan x="180" dy="0">b0 95 4c 0d</tspan><tspan x="180" dy="15">7b f0 84 5f</tspan><tspan x="180" dy="15">e9 90 56 7e</tspan><tspan x="180" dy="15">6a 9b c7 34</tspan></text></g>
+    <g id="c2"><rect x="134" y="238" width="92" height="83" rx="8" class="code"/><text class="hex mint" y="254"><tspan x="180" dy="0">3f a1 d8 62</tspan><tspan x="180" dy="15">c4 07 9e 5b</tspan><tspan x="180" dy="15">81 ee 2d 70</tspan><tspan x="180" dy="15">5a 13 b6 f9</tspan><tspan x="180" dy="15">0e 78 4b cd</tspan></text></g>
+    <path id="phone" d="M1.5 .8h6a1 1 0 0 1 1 1v10.4a1 1 0 0 1-1 1h-6a1 1 0 0 1-1-1V1.8a1 1 0 0 1 1-1zM3.5 10.8h2"/>
+    <path id="rack" d="M1.8 .8h9.4a1 1 0 0 1 1 1v2.6a1 1 0 0 1-1 1H1.8a1 1 0 0 1-1-1V1.8a1 1 0 0 1 1-1zM1.8 7.6h9.4a1 1 0 0 1 1 1v2.6a1 1 0 0 1-1 1H1.8a1 1 0 0 1-1-1V8.6a1 1 0 0 1 1-1zM3.2 3.1h.1M3.2 9.9h.1"/>
+  </defs>
+
+  <rect x=".5" y=".5" width="359" height="61" rx="10" class="card"/>
+  <g class="in1"><rect x="10" y="10" width="42" height="42" rx="9" fill="#1971c2"/><path class="icon" transform="translate(19 19)" d="M5 11h14v10H5zM8 11V7a4 4 0 0 1 8 0v4"/>
+    <text x="62" y="27" class="label blue">STEP 1 · CLIENT SIDE</text><text x="62" y="47" class="title">Encrypt prompt</text></g>
+  <g class="in2"><rect x="10" y="10" width="42" height="42" rx="9" fill="#5f3dc4"/><path class="icon" transform="translate(19 19)" d="M6 6h12v12H6zM10 10h4v4h-4zM9 6V2.5M15 6V2.5M9 21.5V18M15 21.5V18M6 9H2.5M6 15H2.5M21.5 9H18M21.5 15H18"/>
+    <text x="62" y="27" class="label purple">STEP 2 · SERVER SIDE</text><text x="62" y="47" class="title">Run inference on ciphertext</text></g>
+  <g class="in3"><rect x="10" y="10" width="42" height="42" rx="9" fill="#1971c2"/><path class="icon" transform="translate(19 19)" d="M5 11h14v10H5zM8 11V6a4 4 0 0 1 7.6-1.7"/>
+    <text x="62" y="27" class="label blue">STEP 3 · CLIENT SIDE</text><text x="62" y="47" class="title">Decrypt result, get answer</text></g>
+  <g class="result"><rect x="10" y="10" width="42" height="42" rx="9" fill="#2b8a3e"/><path class="icon" transform="translate(19 19)" d="M4.5 12.5l5 5L19.5 7"/>
+    <text x="62" y="27" class="label green">RESULT</text><text x="62" y="47" class="title">The server never saw the text</text></g>
+
+  <rect x="0" y="72" width="112" height="316" rx="12" class="client"/>
+  <g class="user">
+    <use href="#phone" x="22" y="81" class="line blue"/><text x="37" y="92" class="side blue">CLIENT</text>
+    <text x="8" y="107" class="small grey">prompt</text>
+    <rect x="6" y="112" width="100" height="44" rx="9" class="prompt"/><text x="56" y="130" class="talk">Why does my</text><text x="56" y="147" class="talk">knee hurt?</text>
+    <g><circle cx="103" cy="112" r="9" fill="#1971c2" stroke="#fff" stroke-width="1.5"/><text x="103" y="116" class="num big" fill="#fff">1</text></g>
+    <rect x="6.5" y="340.5" width="99" height="39" rx="8" class="key"/><path d="M13.5 360a5 5 0 1 0 10 0a5 5 0 1 0-10 0M23.5 360H36M32 360v4.500M36 360v4.5" class="keyline"/>
+    <text x="42" y="357" class="chip">secret key</text><text x="42" y="371" class="small gold">stays here</text>
+  </g>
+  <g class="encrypt"><path d="M46 160v14M42 170l4 4.5 4-4.5" class="line blue"/><text x="55" y="172" class="small blue">encrypt</text></g>
+  <g class="from3"><text x="8" y="281" class="small grey">answer</text><rect x="6.5" y="286.5" width="99" height="43" rx="9" class="card"/></g>
+  <g class="answer"><rect x="6" y="286" width="100" height="44" rx="9" class="reply"/><text x="56" y="304" class="talk">It could be</text><text x="56" y="321" class="talk">a strain.</text></g>
+  <g class="from3"><circle cx="103" cy="286" r="9" fill="#1971c2" stroke="#fff" stroke-width="1.5"/><text x="103" y="290" class="num big" fill="#fff">3</text></g>
+
+  <rect x="248" y="72" width="112" height="316" rx="12" class="serverside"/>
+  <g class="server">
+    <use href="#rack" x="266" y="81.5" class="line purple"/><text x="285" y="92" class="side purple">SERVER</text>
+    <rect x="254" y="112" width="100" height="180" rx="10" fill="#1d1838"/><text x="304" y="135" class="llm">LLM</text>
+    <rect x="266" y="146" width="76" height="6" rx="3" fill="#36405e"/><rect x="266" y="160" width="76" height="6" rx="3" fill="#36405e"/><rect x="266" y="174" width="76" height="6" rx="3" fill="#36405e"/><rect x="266" y="188" width="76" height="6" rx="3" fill="#36405e"/><rect x="266" y="202" width="76" height="6" rx="3" fill="#36405e"/><rect x="266" y="216" width="76" height="6" rx="3" fill="#36405e"/><rect x="266" y="230" width="76" height="6" rx="3" fill="#36405e"/><rect x="266" y="244" width="76" height="6" rx="3" fill="#36405e"/><rect x="266" y="258" width="76" height="6" rx="3" fill="#36405e"/><rect x="266" y="272" width="76" height="6" rx="3" fill="#36405e"/>
+    <rect x="266" y="146" width="76" height="6" rx="3" fill="#7ce8dc" class="lit" style="--i:0"/><rect x="266" y="160" width="76" height="6" rx="3" fill="#7ce8dc" class="lit" style="--i:1"/><rect x="266" y="174" width="76" height="6" rx="3" fill="#7ce8dc" class="lit" style="--i:2"/><rect x="266" y="188" width="76" height="6" rx="3" fill="#7ce8dc" class="lit" style="--i:3"/><rect x="266" y="202" width="76" height="6" rx="3" fill="#7ce8dc" class="lit" style="--i:4"/><rect x="266" y="216" width="76" height="6" rx="3" fill="#7ce8dc" class="lit" style="--i:5"/><rect x="266" y="230" width="76" height="6" rx="3" fill="#7ce8dc" class="lit" style="--i:6"/><rect x="266" y="244" width="76" height="6" rx="3" fill="#7ce8dc" class="lit" style="--i:7"/><rect x="266" y="258" width="76" height="6" rx="3" fill="#7ce8dc" class="lit" style="--i:8"/><rect x="266" y="272" width="76" height="6" rx="3" fill="#7ce8dc" class="lit" style="--i:9"/>
+  </g>
+  <g class="from2"><circle cx="349" cy="112" r="9" fill="#5f3dc4" stroke="#fff" stroke-width="1.5"/><text x="349" y="116" class="num big" fill="#fff">2</text></g>
+  <g class="eye"><rect x="254.5" y="300.5" width="99" height="79" rx="10" class="card"/>
+    <path d="M288 322q16-17 32 0q-16 17-32 0zM299.5 322a4.5 4.5 0 1 0 9 0a4.5 4.5 0 1 0-9 0" class="line purple"/><path d="M291 334l26-24" class="strike"/>
+    <text x="304" y="352" class="chip mid purple">can't see</text><text x="304" y="367" class="chip mid purple">prompt</text></g>
+
+  <g class="sent"><text x="180" y="107" class="chip mid teal2">ciphertext</text><path d="M136 193h87M217 188l6.5 5-6.5 5" class="line teal2 bold"/><text x="180" y="209" class="small mid teal2">encrypted prompt</text></g>
+  <g class="returned"><text x="180" y="232" class="chip mid green">ciphertext</text><path d="M224 333h-87M143 328l-6.5 5 6.5 5" class="line green bold"/><text x="180" y="349" class="small mid green">encrypted answer</text></g>
+  <use href="#c1" class="cipher1"/>
+  <use href="#c1" class="toserver"/>
+  <use href="#c2" class="cipher2"/>
+  <use href="#c2" class="toclient"/>
+  <g class="decrypt"><path d="M46 254v14M42 264l4 4.5 4-4.5" class="line blue"/><text x="55" y="266" class="small blue">decrypt</text></g>
+
+  <g class="from2"><rect x="0.5" y="398.5" width="113" height="47" rx="9" class="card"/><circle cx="12" cy="414" r="7" fill="#2b8a3e"/><path class="icon" stroke-width="1.8" d="M8.8 414.2l2.3 2.3 4.2-4.6"/><text x="22" y="418" class="name">Encrypt prompt</text><text x="22" y="435" class="small blue">client side</text></g>
+  <g class="in1"><rect x="0.5" y="398.5" width="113" height="47" rx="9" fill="#1971c2"/><circle cx="12" cy="414" r="7" fill="#fff"/><text x="12" y="417.8" class="num" fill="#1971c2">1</text><text x="22" y="418" class="name white">Encrypt prompt</text><text x="22" y="435" class="small white">client side</text></g>
+  <g class="from3"><rect x="123.5" y="398.5" width="113" height="47" rx="9" class="card"/><circle cx="135" cy="414" r="7" fill="#2b8a3e"/><path class="icon" stroke-width="1.8" d="M131.8 414.2l2.3 2.3 4.2-4.6"/><text x="145" y="418" class="name">Inference</text><text x="145" y="435" class="small purple">server side</text></g>
+  <g class="in2"><rect x="123.5" y="398.5" width="113" height="47" rx="9" fill="#5f3dc4"/><circle cx="135" cy="414" r="7" fill="#fff"/><text x="135" y="417.8" class="num" fill="#5f3dc4">2</text><text x="145" y="418" class="name white">Inference</text><text x="145" y="435" class="small white">server side</text></g>
+  <g class="in1"><g opacity=".5"><rect x="123.5" y="398.5" width="113" height="47" rx="9" class="card"/><circle cx="135" cy="414" r="7" fill="#868e96"/><text x="135" y="417.8" class="num" fill="#fff">2</text><text x="145" y="418" class="name">Inference</text><text x="145" y="435" class="small purple">server side</text></g></g>
+  <g class="result"><rect x="246.5" y="398.5" width="113" height="47" rx="9" class="card"/><circle cx="258" cy="414" r="7" fill="#2b8a3e"/><path class="icon" stroke-width="1.8" d="M254.8 414.2l2.3 2.3 4.2-4.6"/><text x="268" y="418" class="name">Decrypt result</text><text x="268" y="435" class="small blue">client side</text></g>
+  <g class="in3"><rect x="246.5" y="398.5" width="113" height="47" rx="9" fill="#1971c2"/><circle cx="258" cy="414" r="7" fill="#fff"/><text x="258" y="417.8" class="num" fill="#1971c2">3</text><text x="268" y="418" class="name white">Decrypt result</text><text x="268" y="435" class="small white">client side</text></g>
+  <g class="until3"><g opacity=".5"><rect x="246.5" y="398.5" width="113" height="47" rx="9" class="card"/><circle cx="258" cy="414" r="7" fill="#868e96"/><text x="258" y="417.8" class="num" fill="#fff">3</text><text x="268" y="418" class="name">Decrypt result</text><text x="268" y="435" class="small blue">client side</text></g></g>
+</svg>
+<label class="pause"><input type="checkbox" autocomplete="off"> Pause</label>
+</figure>
+<ol class="steps">
+  <li><strong>Your question gets encrypted.</strong> Your browser makes your own set of keys and encrypts the question before
+    sending it. The secret key stays in your browser.</li>
+  <li><strong>The AI answers without reading it.</strong> The server computes the answer while everything stays encrypted. It
+    can't read your question or its own answer.</li>
+  <li><strong>Only you can read the answer.</strong> It comes back encrypted, and your browser decrypts it with your secret
+    key.</li>
+</ol>
+
+<footer>
+  <p>Contact: <a href="mailto:contact@chatencrypted.ai">contact@chatencrypted.ai</a></p>
+</footer>
 </main>
-</body>
 </html>
